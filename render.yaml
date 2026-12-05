@@ -5,6 +5,9 @@ services:
     branch: main
     buildCommand: ""
     staticPublishPath: .
+    # Root domain is primary; Render auto-adds www.seriizero.cv and 301s it here.
+    domains:
+      - seriizero.cv
     headers:
       - path: /*
         name: Content-Security-Policy
