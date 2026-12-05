@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif;background:#07070b;color:#f5f5f7;
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .glow{position:absolute;border-radius:50%;filter:blur(90px)}
+  .g1{width:620px;height:620px;left:-160px;top:-220px;background:rgba(139,92,246,.34)}
+  .g2{width:560px;height:560px;right:-160px;bottom:-240px;background:rgba(59,130,246,.26)}
+  .wrap{position:relative;z-index:1;display:flex;align-items:center;gap:64px;padding:0 72px;width:100%}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand img{width:84px;height:84px;border-radius:20px;object-fit:cover}
+  .brand b{font-size:30px;letter-spacing:.06em;display:block}
+  .brand span{font-size:11px;letter-spacing:.34em;color:#9aa0b4;font-weight:600}
+  .left{flex:1}
+  h1{font-size:64px;line-height:1.02;letter-spacing:-.03em;margin-top:34px;font-weight:800}
+  h1 em{font-style:normal;color:#a78bfa}
+  .sub{margin-top:20px;font-size:20px;line-height:1.5;color:#9aa0b4;max-width:520px}
+  .right{display:flex;flex-direction:column;gap:14px;width:330px}
+  .card{
+    border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;
+    background:rgba(255,255,255,.045);
+  }
+  .card small{display:block;font-size:10.5px;letter-spacing:.2em;color:#a78bfa;font-weight:700;margin-bottom:6px}
+  .card b{display:block;font-size:19px;line-height:1.25}
+  .card span{display:block;font-size:14px;color:#9aa0b4;margin-top:6px}
+  .price{margin-top:12px;font-size:26px;font-weight:800}
+  .price s{font-size:15px;color:#6b7183;font-weight:500;margin-left:8px}
+  .foot{position:absolute;left:72px;bottom:34px;font-size:13px;color:#6b7183;letter-spacing:.08em}
+</style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="brand">
+        <img src="logo-256.png" alt="">
+        <div><b>SERIIZERO</b><span>DIGITAL HELPER</span></div>
+      </div>
+      <h1>LEVEL UP<br><em>YOUR WORLD.</em></h1>
+      <p class="sub">Curated digital collections for creators and personal growth. Two bundles. One-time payment.</p>
+    </div>
+    <div class="right">
+      <div class="card">
+        <small>AI &amp; CONTENT CREATION</small>
+        <b>AI Creator + 225,000+ Mega Bundle</b>
+        <span>11 modules · 133 pages</span>
+        <div class="price">₹299</div>
+      </div>
+      <div class="card">
+        <small>PERSONAL DEVELOPMENT</small>
+        <b>Looksmax Blueprint</b>
+        <span>12 guides · 25 pages</span>
+        <div class="price">₹249</div>
+      </div>
+      <div class="card" style="border-color:rgba(167,139,250,.45)">
+        <small>BOTH TOGETHER</small>
+        <b>Combo</b>
+        <div class="price">₹500 <s>₹548</s></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">seriizero.cv</div>
+</body>
+</html>

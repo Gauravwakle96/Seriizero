@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your order — AI Creator + 225,000+ Mega Bundle | SERIIZERO</title>
+<meta name="description" content="Look up your AI Creator + 225,000+ Mega Bundle order and get your download link again.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .track{padding:72px 0 96px;min-height:68vh}
+  .track .wrap{max-width:620px}
+  .track h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5vw,42px);letter-spacing:-.025em;margin-bottom:14px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-top:26px}
+  .field{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+  .field input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #d9d2c3;border-radius:10px;font:inherit;background:#fff;font-weight:400}
+  .err{color:#a4461f;font-size:13.5px;margin-top:12px;min-height:20px}
+  .result{display:none}
+  .result.show{display:block}
+  .status-pill{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:999px;background:#f3eee3;color:#5b4a2a}
+  .status-pill.paid{background:rgba(74,138,92,.14);color:#2f7a49}
+  .status-pill.failed{background:rgba(164,70,31,.12);color:#a4461f}
+  .ref{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:rgba(11,17,32,.05);padding:3px 8px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<header class="nav" style="position:static">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="SERIIZERO home">
+      <span class="brand-mark">S</span>
+      <span class="brand-txt">SERIIZERO<em>The Digital Helper</em></span>
+    </a>
+  </div>
+</header>
+
+<main class="track">
+  <div class="wrap">
+    <h1>Track your order</h1>
+    <p class="lede">Lost the email? Enter your order ID and the address you used at checkout to get your download link again.</p>
+
+    <div class="panel">
+      <form id="trackForm" novalidate>
+        <label class="field" for="tOrder">Order ID
+          <input id="tOrder" name="orderId" placeholder="ACMB-XXXXXXXX-XXXXXX" autocomplete="off" required>
+        </label>
+        <label class="field" for="tEmail">Email used at checkout
+          <input id="tEmail" name="email" type="email" autocomplete="email" required>
+        </label>
+        <p class="err" id="tError" role="alert"></p>
+        <button class="btn btn-lg btn-block" id="tSubmit" type="submit" style="margin-top:8px">Find my order</button>
+      </form>
+
+      <div class="result" id="tResult" style="margin-top:26px">
+        <p style="margin-bottom:10px"><span class="status-pill" id="tPill">—</span></p>
+        <p id="tMessage" style="font-size:14.5px;color:var(--muted)"></p>
+        <p id="tOrderRow" style="font-size:14px;margin-top:10px">Order <span class="ref" id="tOrderId"></span></p>
+        <a class="btn btn-lg btn-block" id="tDownload" href="/" style="margin-top:18px;display:none">Open my download page</a>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-top:22px;line-height:1.6">
+      The order ID is in your confirmation email, in the subject line and in the body.
+      Still stuck? Write to <a href="mailto:support@example.com" style="color:var(--gold-2);text-decoration:underline">support@example.com</a>.
+    </p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-bottom" style="border:0">
+    <p>© 2026 SERIIZERO. All rights reserved.</p>
+    <p><a href="index.html" style="color:#9aa3b2">Back to product</a></p>
+  </div>
+</footer>
+
+<script src="assets/order-status.js"></script>
+</body>
+</html>

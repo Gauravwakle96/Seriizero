@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Tokenised download and order-status pages belong to the automated flow.
+Disallow: /success.html
+Disallow: /order-status.html
+
+Sitemap: https://seriizero.cv/sitemap.xml

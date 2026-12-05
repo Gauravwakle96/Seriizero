@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment complete — AI Creator + 225,000+ Mega Bundle | SERIIZERO</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .deliver{padding:72px 0 96px;min-height:70vh}
+  .deliver .wrap{max-width:720px}
+  .tick{
+    width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(74,138,92,.14);color:#2f7a49;font-size:30px;margin-bottom:26px;
+  }
+  .deliver h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-.025em;line-height:1.08;margin-bottom:16px}
+  .deliver h1 em{font-style:italic;color:var(--gold-2)}
+  .deliver .lede{margin-bottom:30px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);margin-top:26px}
+  .panel h2{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:14px}
+  .ref{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:rgba(11,17,32,.05);padding:3px 8px;border-radius:5px;word-break:break-all}
+  .steps{margin:18px 0 0;counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px;font-size:14.5px;color:#3b4351;line-height:1.6}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:14px}
+  .steps b{color:var(--ink)}
+  .muted{font-size:13px;color:var(--muted);margin-top:20px;line-height:1.6}
+  .fallback{display:none}
+  .fallback.show{display:block}
+  .field{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  .field input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #d9d2c3;border-radius:10px;font:inherit;background:#fff;font-weight:400}
+  .inline-err{color:#a4461f;font-size:13px;margin-top:10px;min-height:18px}
+  .ok-line{color:#2f7a49;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="nav" style="position:static">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="SERIIZERO home">
+      <span class="brand-mark">S</span>
+      <span class="brand-txt">SERIIZERO<em>The Digital Helper</em></span>
+    </a>
+  </div>
+</header>
+
+<main class="deliver">
+  <div class="wrap">
+
+    <div id="mainView">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h1>Payment complete.<br><em>Your bundle is ready.</em></h1>
+      <p class="lede">Download everything below. You can come back to this page while the link is valid.</p>
+      <p>Order <span class="ref" id="orderRef">—</span></p>
+
+      <div class="panel">
+        <a class="btn btn-lg btn-block" id="dlBtn" href="/">Open my download page</a>
+        <p class="muted" style="text-align:center">
+          One ZIP with all 11 modules, or open the page to download them one at a time.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>What to do next</h2>
+        <ol class="steps">
+          <li><b>Download the ZIP</b> to your phone or laptop. It holds 11 PDFs, 133 pages.</li>
+          <li><b>Open <i>00 - START HERE</i> first.</b> It explains which module to use when.</li>
+          <li><b>Save the files somewhere permanent</b> — Drive, Files, Desktop. The download link is personal to this order and will expire.</li>
+          <li><b>Start with one module,</b> not all eleven. Module 07 gives you a 30-day calendar to follow.</li>
+        </ol>
+        <p class="muted">
+          Keep this page open until the download finishes. Lost the link later? Use
+          <a href="order-status.html" style="color:var(--gold-2);text-decoration:underline">Track your order</a>
+          with your order ID and the email you used at checkout.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Something wrong?</h2>
+        <p style="font-size:14.5px;color:var(--muted);line-height:1.65">
+          If the download does not start, or a file will not open, write to
+          <a href="mailto:support@example.com" style="color:var(--gold-2);text-decoration:underline">support@example.com</a>
+          with the order ID above. We reply within one business day.
+        </p>
+      </div>
+    </div>
+
+    <div id="lookupView" class="fallback">
+      <h1>Find your order</h1>
+      <p class="lede">Enter the order ID from your confirmation and the email you used at checkout.</p>
+      <div class="panel">
+        <form id="lookupForm" novalidate>
+          <label class="field" for="lkOrder">Order ID</label>
+          <input id="lkOrder" name="orderId" placeholder="ACMB-XXXXXXXX-XXXXXX" autocomplete="off" required>
+          <label class="field" for="lkEmail">Email used at checkout</label>
+          <input id="lkEmail" name="email" type="email" autocomplete="email" required>
+          <p class="inline-err" id="lkError" role="alert"></p>
+          <p class="ok-line" id="lkOk"></p>
+          <button class="btn btn-lg btn-block" id="lkSubmit" type="submit" style="margin-top:8px">Find my download</button>
+        </form>
+      </div>
+      <p class="muted">Order ID looks like <span class="ref">ACMB-MXXXXXX-XXXXXX</span>. It is in your confirmation email.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-bottom" style="border:0">
+    <p>© 2026 SERIIZERO. All rights reserved.</p>
+    <p><a href="legal/terms.html" style="color:#9aa3b2">Terms</a> · <a href="legal/privacy.html" style="color:#9aa3b2">Privacy</a> · <a href="legal/refund.html" style="color:#9aa3b2">Refunds</a></p>
+  </div>
+</footer>
+
+<script src="assets/success.js"></script>
+</body>
+</html>
