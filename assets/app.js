@@ -44,7 +44,7 @@
 
     payee:    'SERIIZERO',
     whatsapp: '918087959190',      // digits only, 91 + 10 digits
-    email:    'support@example.com'
+    email:    'seriizero1@gmail.com'
   };
 
   // Optional real campaign window. Leave endsAt empty for no countdown and no
