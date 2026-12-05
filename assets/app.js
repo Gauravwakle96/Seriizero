@@ -20,9 +20,9 @@
   // The three things a customer can buy. Prices here are the only source of
   // truth — every button and dialog reads from this object.
   var PRODUCTS = {
-    'ai-creator': { name: 'AI Creator + 225,000+ Mega Bundle', price: 299, short: 'AI Creator' },
+    'ai-creator': { name: 'AI Creator + 225,000+ Mega Bundle', price: 249, short: 'AI Creator' },
     'looksmax':   { name: 'Looksmax Blueprint',     price: 249, short: 'Looksmax' },
-    'combo':      { name: 'SERIIZERO Combo — both products', price: 500, short: 'Combo' }
+    'combo':      { name: 'SERIIZERO Combo — both products', price: 450, short: 'Combo' }
   };
 
   var MANUAL = {
@@ -32,6 +32,11 @@
     // always matches the product the customer picked. It is never printed as
     // text on the page, only encoded inside the QR and the app link.
     upi:      '9699367306@axl',
+
+    // Razorpay hosted payment page. Shown as a secondary option for customers
+    // who want to pay by card or net banking. That page does not accept a
+    // prefilled amount, so the dialog tells the buyer to enter the exact price.
+    razorpay: 'https://razorpay.me/@seriizero',
 
     // Seconds between QR refreshes. Each refresh issues a new order code in
     // the payment note; the UPI ID itself cannot change, so this is a fresh
@@ -363,6 +368,8 @@
     stopQrTimer();
     wrapEl.innerHTML = '';
     if (upiLine) upiLine.innerHTML = '';
+    var oldRzp = $('.rzp-alt', dialog);
+    if (oldRzp) oldRzp.remove();
 
     var p = PRODUCTS[state.sku] || PRODUCTS['ai-creator'];
 
@@ -397,6 +404,21 @@
         open.href = uri;
         open.textContent = 'Open in my UPI app';
         upiLine.appendChild(open);
+      }
+
+      if (MANUAL.razorpay) {
+        var rzp = document.createElement('div');
+        rzp.className = 'rzp-alt';
+        rzp.innerHTML =
+          '<a class="btn btn-ghost btn-sm qr-open-app" href="' + esc(MANUAL.razorpay) +
+            '" target="_blank" rel="noopener noreferrer">Pay by card / net banking — Razorpay</a>' +
+          '<p class="rzp-note">The Razorpay page asks for an amount — enter <b>' +
+            esc(money(p.price)) + '</b> exactly, then send us the screenshot on WhatsApp.</p>';
+        if (upiLine && upiLine.parentNode) {
+          upiLine.insertAdjacentElement('afterend', rzp);
+        } else {
+          wrapEl.appendChild(rzp);
+        }
       }
 
       var total = MANUAL.rotateSeconds || 600;
