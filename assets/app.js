@@ -33,10 +33,17 @@
     // text on the page, only encoded inside the QR and the app link.
     upi:      '9699367306@axl',
 
-    // Razorpay hosted payment page. Shown as a secondary option for customers
-    // who want to pay by card or net banking. That page does not accept a
-    // prefilled amount, so the dialog tells the buyer to enter the exact price.
-    razorpay: 'https://razorpay.me/@seriizero',
+    // Fixed-amount Razorpay Payment Page links per SKU. A Payment Page has the
+    // price built in, so a customer cannot type a smaller amount. Paste each
+    // product's page link here; a SKU without one does not show the
+    // card/netbanking option at all. The old razorpay.me page is deliberately
+    // not used: it lets the customer choose the amount, so a ₹1 payment could
+    // otherwise be sent for a ₹249 bundle.
+    razorpayLinks: {
+      // 'ai-creator': 'https://pages.razorpay.com/...',
+      // 'looksmax':   'https://pages.razorpay.com/...',
+      // 'combo':      'https://pages.razorpay.com/...'
+    },
 
     // Seconds between QR refreshes. Each refresh issues a new order code in
     // the payment note; the UPI ID itself cannot change, so this is a fresh
@@ -406,14 +413,18 @@
         upiLine.appendChild(open);
       }
 
-      if (MANUAL.razorpay) {
+      // Card / net banking is offered only when a fixed-amount Razorpay
+      // Payment Page is configured for this SKU. No editable-amount page is
+      // ever linked, so the price cannot be lowered.
+      var rzpLink = (MANUAL.razorpayLinks || {})[state.sku];
+      if (rzpLink) {
         var rzp = document.createElement('div');
         rzp.className = 'rzp-alt';
         rzp.innerHTML =
-          '<a class="btn btn-ghost btn-sm qr-open-app" href="' + esc(MANUAL.razorpay) +
+          '<a class="btn btn-ghost btn-sm qr-open-app" href="' + esc(rzpLink) +
             '" target="_blank" rel="noopener noreferrer">Pay by card / net banking — Razorpay</a>' +
-          '<p class="rzp-note">The Razorpay page asks for an amount — enter <b>' +
-            esc(money(p.price)) + '</b> exactly, then send us the screenshot on WhatsApp.</p>';
+          '<p class="rzp-note">The amount is fixed on the payment page. After paying, ' +
+            'send us the screenshot on WhatsApp.</p>';
         if (upiLine && upiLine.parentNode) {
           upiLine.insertAdjacentElement('afterend', rzp);
         } else {
