@@ -78,14 +78,6 @@
   }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim()); }
 
-  // "918087959190" -> "+91 80879 59190". Only ever formats the number the
-  // owner put in MANUAL; nothing is derived from the visitor.
-  function waDisplay() {
-    var d = String(MANUAL.whatsapp || '').replace(/\D/g, '');
-    if (d.length === 12 && d.slice(0, 2) === '91') d = d.slice(2);
-    if (d.length === 10) return '+91 ' + d.slice(0, 5) + ' ' + d.slice(5);
-    return d ? '+' + d : '';
-  }
   function money(n) { return '₹' + n; }
 
   /* ---------------- theme (light by default, dark on request) ---------------- */
@@ -308,8 +300,7 @@
           '<a class="btn btn-primary btn-lg btn-block" id="mpWaBtn" href="#" target="_blank" rel="noopener noreferrer">I have paid — send screenshot on WhatsApp</a>' +
           '<div class="pay-next">' +
             '<b>Paid? Send us the screenshot + UTR.</b>' +
-            '<span>This is our WhatsApp number: <b>' + esc(waDisplay()) + '</b>. ' +
-              'Tap the button above — WhatsApp opens with your details and the Reference code ' +
+            '<span>Tap the button above — WhatsApp opens with your details and the Reference code ' +
               'already filled in. Send the payment screenshot and the <b>12-digit UTR</b> ' +
               '(UPI transaction ID) from your UPI app. We check the credit and send your link in the chat.</span>' +
           '</div>' +
