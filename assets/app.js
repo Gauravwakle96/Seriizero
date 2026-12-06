@@ -307,10 +307,11 @@
           '<div id="mpUpiLine" style="margin:0 0 14px"></div>' +
           '<a class="btn btn-primary btn-lg btn-block" id="mpWaBtn" href="#" target="_blank" rel="noopener noreferrer">I have paid — send screenshot on WhatsApp</a>' +
           '<div class="pay-next">' +
-            '<b>Paid? Send us the screenshot.</b>' +
+            '<b>Paid? Send us the screenshot + UTR.</b>' +
             '<span>This is our WhatsApp number: <b>' + esc(waDisplay()) + '</b>. ' +
-              'Send the payment screenshot here and you will get your bundle link in the chat. ' +
-              'The button above opens the chat with your details already filled in.</span>' +
+              'Tap the button above — WhatsApp opens with your details and the Reference code ' +
+              'already filled in. Send the payment screenshot and the <b>12-digit UTR</b> ' +
+              '(UPI transaction ID) from your UPI app. We check the credit and send your link in the chat.</span>' +
           '</div>' +
           '<p class="modal-note" style="text-align:center">Delivery within 2 working hours (9am–11pm IST).</p>' +
           '<p id="mpNote" class="modal-note"></p>' +
@@ -582,7 +583,9 @@
         'Email: ' + email + '\n' +
         'Product: ' + p.name + ' — ' + money(p.price);
 
-      var tail = hasQr ? '\n\nSending the payment screenshot now.' : '';
+      var tail = hasQr
+        ? '\n\nSending the payment screenshot now.\nUTR (12-digit UPI transaction ID): '
+        : '';
 
       // Kept so the message can be rebuilt with the current reference every
       // time the QR refreshes.
